@@ -59,9 +59,9 @@
   "scene": "s07-fame",
   "figure_layer": 2,
   "front": false,
-  "cx": 0.472,
-  "headtop": 0.096,
-  "scale": 0.941
+  "cx": 0.503,
+  "headtop": 0.107,
+  "scale": 0.952
  },
  "s09": {
   "scene": "s09-pivot",
@@ -86,5 +86,13 @@
   "cx": 0.518,
   "headtop": 0.099,
   "scale": 0.943
+ },
+ "s07b": {
+  "scene": "s07b-network",
+  "figure_layer": 2,
+  "front": false,
+  "cx": 0.487,
+  "headtop": 0.197,
+  "scale": 1.059
  }
 }

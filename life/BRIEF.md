@@ -99,8 +99,9 @@ set and the depth shows.
 | **Underground show** | **Release (peak)** | **소리질러 set behind him at full width, mid-shout, the longest hold** |
 | Film set | Cool menace | Rain, black suit, the credits rolling |
 | Podcast | Intimacy | Warm wood, a quiet mic, one question in large type |
-| FAME runway | Pride | The fullest room on the page |
-| April 2020 | Silence | The same room empty, house lights on, and he is gone from the stage |
+| FAME indie show | Pride | A Hongdae live club, a band on a low stage, the night he produced |
+| FAME Creators Network | Belonging | The First Fridays room full of creators, built from the real venue photo |
+| April 2020 | Silence | The First Fridays room empties, then the lamps go off |
 | Singapore floor | Resolve | Daylight, a navy suit, dates in a clean column |
 | Seoul boardroom | Command | Dusk over the Han, a list of what he runs now |
 | Rooftop, sunrise | Welcome | The hero location, now in morning light, and the invitation |
