@@ -1,0 +1,53 @@
+{
+ "_note": "Reference photos per scene, by file name. The photos are private and not in this repo; upload them with tools/nb3.mjs upload and substitute the returned URLs.",
+ "s00-hero": [
+  "r1-headshot",
+  "r2-palace"
+ ],
+ "s01-cnn": [
+  "r3-subway",
+  "r6-hoodie",
+  "r9-cheonggyecheon"
+ ],
+ "s02-teacher": [
+  "r9-cheonggyecheon",
+  "r3-subway",
+  "r6-hoodie"
+ ],
+ "s03-dj": [
+  "r4-dj",
+  "r6-hoodie",
+  "r3-subway"
+ ],
+ "s04-stage": [
+  "r5-stage",
+  "r6-hoodie",
+  "r3-subway"
+ ],
+ "s05-actor": [
+  "r2-palace",
+  "r6-hoodie",
+  "r1-headshot"
+ ],
+ "s06-podcast": [
+  "r1-headshot",
+  "r2-palace"
+ ],
+ "s07-fame": [
+  "r2-palace",
+  "r6-hoodie",
+  "r1-headshot"
+ ],
+ "s09-pivot": [
+  "r1-headshot",
+  "r2-palace"
+ ],
+ "s10-now": [
+  "r1-headshot",
+  "r2-palace"
+ ],
+ "s11-close": [
+  "r1-headshot",
+  "r2-palace"
+ ]
+}

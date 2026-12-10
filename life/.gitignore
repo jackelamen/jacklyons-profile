@@ -1,0 +1,6 @@
+# Raw generations and layer splits (large; the web-ready versions live in assets/s)
+gen/
+gen2/
+gen3/
+layers/
+layers3/
