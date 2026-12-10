@@ -84,8 +84,10 @@ a { color: inherit; }
 
 /* Jack: a square canvas, feet of the frame on the stage floor, centred. */
 .L-fig img {
-  left: 50%; top: auto; bottom: 0;
-  width: auto; height: min(100svh, 64vw); aspect-ratio: 1;
+  left: 50%; right: auto; top: auto; bottom: 0; max-width: none;
+  /* Match the room: the plate is cover-scaled to max(100svh, 56.25vw) tall,
+     so Jack scales with it and keeps the proportions he had in the photo. */
+  width: auto; height: min(max(100svh, 56.25vw), 106svh); aspect-ratio: 1;
   object-fit: contain;
   transform: translateX(-50%);
   filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.35));
@@ -104,12 +106,12 @@ a { color: inherit; }
   margin-top: 6svh;
   white-space: nowrap;
 }
-.L-word--ko { align-items: center; }
+.L-word--ko { align-items: flex-start; }
 .L-word--ko span {
-  font: 400 min(23vw, 46svh)/1 var(--f-ko);
+  font: 400 min(23vw, 40svh)/1 var(--f-ko);
   letter-spacing: 0.02em;
   color: var(--amber);
-  margin-top: -14svh;
+  margin-top: 7svh;
   opacity: 0.95;
 }
 
@@ -260,7 +262,7 @@ p { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
 .pull p { font: 500 1.375rem/1.4 var(--f-text); color: var(--ink); }
 
 /* Peak */
-.scene--peak { min-height: 290svh; padding-top: 0; padding-bottom: 40svh; align-items: stretch; }
+.scene--peak, .scene--peak[data-side] { min-height: 290svh; padding-top: 0; padding-bottom: 40svh; align-items: stretch; }
 .peak__call {
   position: sticky; top: 0; height: 100svh;
   display: flex; flex-direction: column; justify-content: flex-end;
@@ -360,22 +362,25 @@ p { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
 .is-loading .scene--hero .copy > * { opacity: 0; transform: translateY(24px); }
 
 /* ============================== PHONE ============================== */
-@media (max-width: 860px) {
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1180px) {
   :root { --bar-h: 56px; --strip-h: 48px; --col: 100%; }
   body { font-size: 1rem; }
   .bar__mark { font-size: 1.125rem; }
   .bar { background: linear-gradient(to bottom, rgba(13, 17, 32, 0.92), rgba(13, 17, 32, 0.55) 70%, rgba(13, 17, 32, 0)); }
   .bar__cta { font-size: 0.8125rem; padding: 10px 14px; }
-  .L-fig img { height: min(60svh, 108vw); }
+  .L-fig img { height: 88svh; }
+  .set[data-set="s00"] .L-fig img { height: 80svh; }
   .L-word:not(.L-word--ko) { display: none; }
-  .L-word--ko span { font-size: 21vw; margin-top: -22svh; }
+  .L-word--ko span { font-size: 21vw; margin-top: calc(var(--bar-h) + 3svh); }
 
   .scrim::before, .scrim::after { display: none; }
   .scrim { background:
     linear-gradient(to bottom, rgba(13, 17, 32, 0.6), rgba(13, 17, 32, 0) 22%),
     linear-gradient(to top, rgba(13, 17, 32, 0.75), rgba(13, 17, 32, 0) 30%); }
 
-  .scene, .scene[data-side="right"] { align-items: stretch; padding: 96svh 16px 30svh; min-height: 0; }
+  .scene, .scene[data-side="right"] { align-items: center; padding: 96svh 16px 30svh; min-height: 0; }
+  .copy, .copy--wide, .copy--peak, .foot { max-width: 640px; }
+  .scene--hero, .scene--hero[data-side] { align-items: stretch; }
   .copy, .copy--wide, .copy--peak, .foot { width: 100%; }
   .copy {
     background: rgba(13, 17, 32, 0.84);

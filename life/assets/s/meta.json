@@ -11,33 +11,33 @@
   "scene": "s01-cnn",
   "figure_layer": 1,
   "front": false,
-  "cx": 0.477,
-  "headtop": 0.085,
-  "scale": 0.929
+  "cx": 0.471,
+  "headtop": 0.08,
+  "scale": 0.925
  },
  "s02": {
   "scene": "s02-teacher",
   "figure_layer": 2,
   "front": false,
-  "cx": 0.526,
-  "headtop": 0.072,
-  "scale": 0.916
+  "cx": 0.516,
+  "headtop": 0.105,
+  "scale": 0.95
  },
  "s03": {
   "scene": "s03-dj",
   "figure_layer": 2,
   "front": true,
-  "cx": 0.483,
+  "cx": 0.486,
   "headtop": 0.069,
-  "scale": 0.914
+  "scale": 0.913
  },
  "s04": {
   "scene": "s04-stage",
   "figure_layer": 2,
-  "front": true,
-  "cx": 0.499,
-  "headtop": 0.161,
-  "scale": 1.014
+  "front": false,
+  "cx": 0.514,
+  "headtop": 0.124,
+  "scale": 0.971
  },
  "s05": {
   "scene": "s05-actor",

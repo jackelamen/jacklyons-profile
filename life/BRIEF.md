@@ -95,8 +95,8 @@ set and the depth shows.
 | Seoul, now | Intrigue | A composed man, a city at night, a word too big to read at once |
 | CNN, Atlanta | Precision | Headset, monitors, a live countdown; tight, small type |
 | Classroom | Warmth | Daylight, chalk, the first soft colour |
-| Itaewon DJ | Heat building | Magenta haze, the headphones, the music arriving |
-| **Festival stage** | **Release (peak)** | **소리질러 set behind him at full width, mid-shout, the longest hold** |
+| DJ Zilla, Hongdae | Heat building | Vinyl, graffiti, a hip-hop crowd, the headphones |
+| **Underground show** | **Release (peak)** | **소리질러 set behind him at full width, mid-shout, the longest hold** |
 | Film set | Cool menace | Rain, black suit, the credits rolling |
 | Podcast | Intimacy | Warm wood, a quiet mic, one question in large type |
 | FAME runway | Pride | The fullest room on the page |
