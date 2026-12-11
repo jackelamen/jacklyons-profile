@@ -8,14 +8,11 @@
   "scale": 0.927
  },
  "s01": {
-  "scene": "s01-cnn",
-  "figure_layer": 1,
-  "front": false,
-  "cx": 0.471,
-  "headtop": 0.08,
-  "scale": 0.538,
-  "figure_source": "gen7/edit2-s01-b.png",
-  "aspect_fix": 1.0
+  "scene": "s01-cue",
+  "figure_source": "gen11/cueAL1.png (full-frame, over-the-shoulder)",
+  "plate_source": "gen11/cueAL0.jpeg (cue-a, floor logo removed)",
+  "mid_source": "gen11/cueAL2.png (lighting grid)",
+  "fullframe_fig": true
  },
  "s02": {
   "scene": "s02-teacher",
@@ -110,5 +107,8 @@
   "scale": 0.539,
   "figure_source": "s07b.png",
   "aspect_fix": 1.02
+ },
+ "s08": {
+  "plate_source": "gen11/s08-a.png (closing night edit of the FAME CN venue)"
  }
 }
