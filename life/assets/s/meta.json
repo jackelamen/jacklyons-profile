@@ -13,7 +13,8 @@
   "front": false,
   "cx": 0.471,
   "headtop": 0.08,
-  "scale": 0.925
+  "scale": 0.538,
+  "figure_source": "s01.png"
  },
  "s02": {
   "scene": "s02-teacher",
@@ -21,7 +22,8 @@
   "front": false,
   "cx": 0.516,
   "headtop": 0.105,
-  "scale": 0.95
+  "scale": 0.54,
+  "figure_source": "s02.png"
  },
  "s03": {
   "scene": "s03-dj",
@@ -29,7 +31,8 @@
   "front": true,
   "cx": 0.486,
   "headtop": 0.069,
-  "scale": 0.913
+  "scale": 0.576,
+  "figure_source": "s03.png"
  },
  "s04": {
   "scene": "s04-stage",
@@ -40,12 +43,13 @@
   "scale": 0.971
  },
  "s05": {
-  "scene": "s05-actor",
+  "scene": "s05-bunker (plate and figure generated separately)",
   "figure_layer": 2,
   "front": false,
   "cx": 0.498,
   "headtop": 0.07,
-  "scale": 0.914
+  "scale": 0.557,
+  "figure_source": "s05-fig.png"
  },
  "s06": {
   "scene": "s06-podcast",
@@ -61,7 +65,8 @@
   "front": false,
   "cx": 0.503,
   "headtop": 0.107,
-  "scale": 0.952
+  "scale": 0.536,
+  "figure_source": "s07.png"
  },
  "s09": {
   "scene": "s09-pivot",
@@ -93,6 +98,7 @@
   "front": false,
   "cx": 0.487,
   "headtop": 0.197,
-  "scale": 1.059
+  "scale": 0.539,
+  "figure_source": "s07b.png"
  }
 }

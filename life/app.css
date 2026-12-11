@@ -115,16 +115,6 @@ a { color: inherit; }
   opacity: 0.95;
 }
 
-/* Rain on the film set: one atmospheric plane, only while that set is live. */
-.L-rain {
-  background-image: repeating-linear-gradient(
-    104deg, transparent 0 22px, rgba(220, 232, 255, 0.07) 22px 23px, transparent 23px 61px);
-  background-size: 180px 180px;
-  mix-blend-mode: screen;
-  opacity: 0;
-}
-.set[data-set="s05"].is-on .L-rain { opacity: 1; animation: rain 0.9s linear infinite; }
-@keyframes rain { to { background-position: -40px 180px; } }
 
 /* The seam: the one amber line that changes the costume. */
 .seam {
@@ -427,7 +417,6 @@ p { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .L, .L img, .seam { transition: none !important; will-change: auto; }
   .set { transition: opacity 0.25s linear; }
-  .set[data-set="s05"].is-on .L-rain { animation: none; opacity: 0.6; }
   .is-loading .set[data-set="s00"] .L-plate img,
   .is-loading .set[data-set="s00"] .L-word span,
   .is-loading .set[data-set="s00"] .L-fig img,
