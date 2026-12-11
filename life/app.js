@@ -32,6 +32,10 @@
   const N = scenes.length;
   const QUIET = scenes.findIndex((s) => s.id === "s08");
   const PEAK = scenes.findIndex((s) => s.id === "s04");
+  const PIVOT = scenes.findIndex((s) => s.id === "s09");
+  const turn = $("#turn");
+  const turnA = $(".turn__line--a"), turnB = $(".turn__line--b");
+  const turnTitle = $(".turn__title"), turnFrom = $(".turn__from"), turnTo = $(".turn__to");
 
   // A second, shorter seam that rides on Jack's plane, trailing the room's.
   const seamFig = seam.cloneNode();
@@ -94,6 +98,12 @@
     el.style.clipPath = p >= 1 ? "none" : `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)`;
   };
   const fade = (el, o) => { if (el) el.style.opacity = o >= 1 ? "" : o.toFixed(3); };
+  // Opens from the centre line outwards, top and bottom at once.
+  const clipV = (el, q) => {
+    if (!el) return;
+    const e = ((1 - q) * 50).toFixed(2);
+    el.style.clipPath = q >= 1 ? "none" : `inset(${e}% 0 ${e}% 0)`;
+  };
 
   function setOn(i, on) {
     if (L[i].on === on) return;
@@ -121,6 +131,7 @@
   function reset(i) {
     const l = L[i];
     [l.plate, l.word, l.mid, l.fig, l.front].forEach((el) => { clip(el, 1); fade(el, 1); });
+    if (l.plate) l.plate.style.filter = "";
   }
 
   let live = -1, sideNow = "";
@@ -137,7 +148,8 @@
     let from = -1, to = -1, t = 0;
     if (!reduce.matches) {
       for (let i = 1; i < N; i++) {
-        const a = tops[i] - vh * 0.92, b = tops[i] - vh * 0.18;
+        // The pivot into global trade gets the longest, slowest change on the page.
+        const a = tops[i] - vh * (i === PIVOT ? 1.7 : 0.92), b = tops[i] - vh * (i === PIVOT ? 0.1 : 0.18);
         if (y > a && y < b) { from = i - 1; to = i; t = (y - a) / (b - a); break; }
       }
     }
@@ -150,7 +162,7 @@
     reset(base);
     place(base, prog(base));
 
-    let seamX = -1, seamFigX = -1, seamO = 0;
+    let seamX = -1, seamFigX = -1, seamO = 0, turnOn = false;
     if (to >= 0) {
       const inc = L[to];
       place(to, prog(to));
@@ -161,6 +173,31 @@
         fade(L[from].fig, out);
         fade(inc.plate, ease(clamp((t - 0.4) / 0.6)));
         clip(inc.plate, 1);
+      } else if (to === PIVOT) {
+        // The pivot. The empty room drains and goes dark, one amber line is drawn
+        // across it, then the line splits and opens onto the new world.
+        turnOn = true;
+        const dark = ease(clamp(t / 0.22));
+        L[from].plate.style.filter = `brightness(${(1 - 0.78 * dark).toFixed(3)}) saturate(${(1 - dark).toFixed(3)})`;
+        const draw = ease(clamp((t - 0.14) / 0.3));
+        const open = ease(clamp((t - 0.5) / 0.38));
+        const rise = ease(clamp((t - 0.62) / 0.38));
+        clipV(inc.plate, open);
+        clipV(inc.mid, open);
+        clipV(inc.fig, rise);
+        fade(inc.plate, open > 0 ? 1 : 0);
+        fade(inc.mid, open > 0 ? 1 : 0);
+        fade(inc.fig, rise);
+        if (inc.fig && !reduce.matches) inc.fig.style.transform += ` translate3d(0, ${((1 - rise) * 0.07 * vh).toFixed(1)}px, 0)`;
+        const lineO = 1 - ease(clamp((t - 0.86) / 0.14));
+        turnA.style.transform = `translate3d(0, ${(-open * 0.5 * vh).toFixed(1)}px, 0) scaleX(${draw.toFixed(4)})`;
+        turnB.style.transform = `translate3d(0, ${(open * 0.5 * vh).toFixed(1)}px, 0) scaleX(${draw.toFixed(4)})`;
+        turnA.style.opacity = turnB.style.opacity = lineO.toFixed(3);
+        const words = clamp((t - 0.22) / 0.16) * (1 - clamp((t - 0.52) / 0.14));
+        turnTitle.style.opacity = words.toFixed(3);
+        turnTitle.style.transform = `translate3d(0, ${((1 - clamp((t - 0.22) / 0.16)) * 24 - open * 0.5 * vh).toFixed(1)}px, 0)`;
+        turnFrom.style.opacity = (clamp((t - 0.26) / 0.14) * (1 - clamp((t - 0.5) / 0.12))).toFixed(3);
+        turnTo.style.opacity = (clamp((t - 0.34) / 0.14) * (1 - clamp((t - 0.56) / 0.12))).toFixed(3);
       } else {
         const pRoom = ease(t);
         const pFig = ease(clamp((t - 0.16) / 0.72));
@@ -175,6 +212,7 @@
         seamO = Math.sin(Math.PI * clamp(t)) * 1.4;
       }
     }
+    if (turn) turn.style.visibility = turnOn ? "visible" : "hidden";
     if (seamX >= 0) {
       seam.style.transform = `translate3d(${seamX.toFixed(1)}px,0,0)`;
       seamFig.style.transform = `translate3d(${seamFigX.toFixed(1)}px,0,0)`;

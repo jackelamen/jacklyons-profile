@@ -126,6 +126,29 @@ a { color: inherit; }
   z-index: 5;
 }
 
+/* The pivot: one line across the dark room, then the world opens from it. */
+.turn { position: absolute; inset: 0; z-index: 5; pointer-events: none; visibility: hidden; }
+.turn__line {
+  position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
+  background: var(--amber);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 -6px 18px rgba(0, 0, 0, 0.5);
+  transform-origin: 0 50%; transform: scaleX(0);
+  will-change: transform, opacity;
+}
+.turn__title {
+  position: absolute; left: 0; right: 0; bottom: 50%; margin: 0; padding-bottom: 3svh;
+  text-align: center; text-transform: uppercase;
+  font: 900 clamp(4rem, 13vw, 12rem)/0.82 var(--f-display);
+  color: var(--ink); opacity: 0; will-change: transform, opacity;
+}
+.turn__from, .turn__to {
+  position: absolute; top: 50%; margin: 18px 0 0;
+  font: 500 0.8125rem/1.4 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--amber); opacity: 0;
+}
+.turn__from { left: var(--gutter); }
+.turn__to { right: var(--gutter); }
+
 /* Side scrim: only where the copy sits, never a full-frame wash. */
 .scrim {
   position: absolute; inset: 0; z-index: 4; pointer-events: none;
@@ -287,7 +310,7 @@ p { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
 .credits td:last-child { color: var(--ink); text-align: right; padding-right: 0; }
 
 /* Intermission */
-.scene--quiet { min-height: 170svh; padding-top: 55svh; }
+.scene--quiet { min-height: 300svh; padding-top: 55svh; }
 .copy--quiet { width: min(640px, 100%); position: relative; }
 .copy--quiet::before {
   content: ""; position: absolute; inset: -18% -22%; z-index: -1; pointer-events: none;
@@ -401,7 +424,9 @@ p { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
   .credits td:nth-child(2) { font-size: 0.8125rem; }
   .slate { columns: 1; }
 
-  .scene--quiet { padding-top: 70svh; padding-bottom: 60svh; }
+  .scene--quiet { padding-top: 70svh; padding-bottom: 210svh; }
+  .turn__from, .turn__to { font-size: 0.6875rem; }
+  .turn__to { margin-top: 42px; }
   .copy--quiet { text-align: left; }
 
   .scene--close { min-height: 0; padding-bottom: calc(var(--strip-h) + var(--s-6)); }
