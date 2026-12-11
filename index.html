@@ -28,9 +28,8 @@
      itself is in <main>.
      ====================================================================== -->
 <div class="stage" id="stage" aria-hidden="true">
-  <div class="set" data-set="s00" data-word="LYONS">
+  <div class="set" data-set="s00">
     <div class="L L-plate"><img data-src="s00-plate" alt=""></div>
-    <div class="L L-word"><span>LYONS</span></div>
     <div class="L L-mid"><img data-src="s00-mid" alt=""></div>
     <div class="L L-fig"><img data-src="s00-fig" alt=""></div>
   </div>
@@ -107,7 +106,10 @@
 <!-- ============================ CHROME ============================ -->
 <header class="bar">
   <a class="bar__mark" href="#s00" aria-label="Jack Lyons, back to the top">Jack Lyons</a>
-  <a class="bar__cta" href="#s11">Work with Jack</a>
+  <nav class="bar__nav" aria-label="Quick links">
+    <a class="bar__link" href="resume.html">Résumé</a>
+    <a class="bar__cta" href="#s11">Work with Jack</a>
+  </nav>
 </header>
 
 <nav class="cast" id="cast" aria-label="Roles">
@@ -140,7 +142,33 @@
         <span class="hero__line hero__line--nick">Lyons</span>
       </h1>
       <p class="lede">Global brands need local allies. Jack Lyons makes those connections across Korea, ASEAN, the United States and Europe.</p>
-      <p class="roles">Entrepreneur · market-entry strategist · producer · actor · underground rapper · hip-hop DJ · podcaster</p>
+      <nav class="hero__links" aria-label="Go straight to">
+        <div class="hero__group">
+          <p class="hero__label">Business</p>
+          <ul>
+            <li><a href="https://signal7partners.com" rel="noopener">Signal Seven Partners</a></li>
+            <li><a href="http://the2xproject.com" rel="noopener">The 2X Project</a></li>
+            <li><a href="mailto:hello@jelyons.com?subject=Working%20together">hello@jelyons.com</a></li>
+          </ul>
+        </div>
+        <div class="hero__group">
+          <p class="hero__label">Portfolio</p>
+          <ul>
+            <li><a href="https://jelyons.com/film" rel="noopener">Film &amp; TV</a></li>
+            <li><a href="https://jelyons.com/photography" rel="noopener">Photography</a></li>
+            <li><a href="https://jelyons.com/sori-zilla-radio" rel="noopener">SoriZilla Radio</a></li>
+          </ul>
+        </div>
+        <div class="hero__group">
+          <p class="hero__label">Résumé</p>
+          <ul>
+            <li><a href="resume.html">Read the résumé</a></li>
+            <li><a href="#s05">Acting credits</a></li>
+            <li><a href="#s10">Current ventures</a></li>
+          </ul>
+        </div>
+      </nav>
+      <a class="hero__go" href="#s01"><span>Scroll for the story</span><span class="hero__go-sub">CNN to Seoul to global trade, in twelve scenes</span></a>
     </div>
   </section>
 
