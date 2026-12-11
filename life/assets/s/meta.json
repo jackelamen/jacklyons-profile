@@ -15,14 +15,10 @@
   "fullframe_fig": true
  },
  "s02": {
-  "scene": "s02-teacher",
-  "figure_layer": 2,
-  "front": false,
-  "cx": 0.516,
-  "headtop": 0.105,
-  "scale": 0.54,
-  "figure_source": "gen7/edit2-s02-b.png",
-  "aspect_fix": 1.0
+  "scene": "s02-arrival",
+  "figure_source": "gen13/arrFL1.png (full-frame, window seat)",
+  "plate_source": "gen13/arrFL0.jpeg (arr-b widened left, original pixels kept)",
+  "fullframe_fig": true
  },
  "s03": {
   "scene": "s03-dj",
@@ -53,16 +49,12 @@
   "figure_source": "s05-fig.png"
  },
  "s06": {
-  "scene": "s06-podcast",
-  "figure_layer": 1,
-  "front": false,
-  "cx": 0.49,
-  "headtop": 0.063,
-  "scale": 0.908,
-  "figure_source": "gen10/fig-d.png (face from the red-cap portrait, outfit from podcast-days photos)",
-  "plate_source": "gen10/plate-a.png",
-  "aspect_fix": 1.0,
-  "mid": null
+  "scene": "s06-seated",
+  "figure_source": "gen13/podBL1.png (full-frame, seated)",
+  "plate_source": "gen13/podBL0.jpeg",
+  "front_source": "gen13/podBL2.png (mic, pop filter, boom)",
+  "fullframe_fig": true,
+  "front": true
  },
  "s07": {
   "scene": "s07-fame",
