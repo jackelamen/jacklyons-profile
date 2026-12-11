@@ -98,7 +98,7 @@ set and the depth shows.
 | DJ Zilla, Hongdae | Heat building | Vinyl, graffiti, a hip-hop crowd, the headphones |
 | **Underground show** | **Release (peak)** | **소리질러 set behind him at full width, mid-shout, the longest hold** |
 | Film set | Cool menace | Rain, black suit, the credits rolling |
-| Podcast | Intimacy | Warm wood, a quiet mic, one question in large type |
+| SoriZilla Radio | Intimacy | Warm wood, a quiet mic, the mixes listed like a tracklist |
 | FAME indie show | Pride | A Hongdae live club, a band on a low stage, the night he produced |
 | FAME Creators Network | Belonging | The First Fridays room full of creators, built from the real venue photo |
 | April 2020 | Silence | The First Fridays room empties, then the lamps go off |
