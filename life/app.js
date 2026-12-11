@@ -97,6 +97,12 @@
     if (!el) return;
     el.style.clipPath = p >= 1 ? "none" : `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)`;
   };
+  // The outgoing costume: only the part still right of the figure seam shows.
+  const clipL = (el, p) => {
+    if (!el) return;
+    el.style.clipPath = p <= 0 ? "none" : `inset(0 0 0 ${(p * 100).toFixed(2)}%)`;
+  };
+  const z = (el, v) => { if (el) el.style.zIndex = v; };
   const fade = (el, o) => { if (el) el.style.opacity = o >= 1 ? "" : o.toFixed(3); };
   // Opens from the centre line outwards, top and bottom at once.
   const clipV = (el, q) => {
@@ -130,18 +136,32 @@
 
   function reset(i) {
     const l = L[i];
-    [l.plate, l.word, l.mid, l.fig, l.front].forEach((el) => { clip(el, 1); fade(el, 1); });
+    [l.plate, l.word, l.mid, l.fig, l.front].forEach((el) => { clip(el, 1); fade(el, 1); z(el, ""); });
     if (l.plate) l.plate.style.filter = "";
   }
 
+  // The stage follows the scroll with a short glide, so a fast flick plays
+  // the change through instead of jumping across it. A long jump (a cast
+  // link, the keyboard End key) cuts most of the way and glides the rest.
+  let ys = scrollY, lastT = 0;
   let live = -1, sideNow = "";
-  function frame() {
+  function frame(now) {
     queued = false;
+    const target = scrollY;
+    const dt = lastT ? Math.min(64, now - lastT) : 16.7;
+    lastT = now;
+    if (reduce.matches) ys = target;
+    else {
+      if (Math.abs(target - ys) > vh * 3) ys = target - Math.sign(target - ys) * vh * 0.6;
+      ys += (target - ys) * (1 - Math.pow(1 - 0.17, dt / 16.7));
+      if (Math.abs(target - ys) < 0.5) ys = target;
+    }
+    const gliding = ys !== target;
     ptr.x += (ptr.tx - ptr.x) * 0.08;
     ptr.y += (ptr.ty - ptr.y) * 0.08;
-    const moving = Math.abs(ptr.tx - ptr.x) > 0.002 || Math.abs(ptr.ty - ptr.y) > 0.002;
+    const moving = gliding || Math.abs(ptr.tx - ptr.x) > 0.002 || Math.abs(ptr.ty - ptr.y) > 0.002;
 
-    const y = scrollY;
+    const y = ys;
     // Which scene owns the stage, and are we inside a change?
     let k = 0;
     for (let i = 0; i < N; i++) if (tops[i] <= y + vh * 0.55) k = i;
@@ -156,7 +176,7 @@
     const base = to >= 0 ? from : k;
 
     for (let i = 0; i < N; i++) setOn(i, i === base || i === to);
-    [base - 1, base, base + 1, base + 2].forEach((i) => i >= 0 && i < N && load(i));
+    [base - 1, base, base + 1, base + 2, base + 3].forEach((i) => i >= 0 && i < N && load(i));
 
     const prog = (i) => clamp((y - (tops[i] - vh)) / (heights[i] + vh));
     reset(base);
@@ -165,6 +185,7 @@
     let seamX = -1, seamFigX = -1, seamO = 0, turnOn = false;
     if (to >= 0) {
       const inc = L[to];
+      reset(to);
       place(to, prog(to));
       if (to === QUIET) {
         // The room empties: people and Jack leave, then the house lights come up.
@@ -206,7 +227,12 @@
         clip(inc.mid, ease(clamp(t * 1.08)));
         clip(inc.fig, pFig);
         clip(inc.front, ease(clamp(t * 1.12)));
-        [inc.plate, inc.word, inc.mid, inc.fig, inc.front].forEach((el) => fade(el, 1));
+        // Split costume: the old Jack keeps standing in the new room until
+        // the figure seam reaches him, then the new Jack replaces him.
+        const out = L[from];
+        z(out.fig, 3); z(out.front, 3);
+        clipL(out.fig, pFig); clipL(out.front, pFig);
+        z(inc.fig, 4); z(inc.front, 5);
         seamX = pRoom * vw;
         seamFigX = pFig * vw;
         seamO = Math.sin(Math.PI * clamp(t)) * 1.4;
@@ -254,9 +280,10 @@
   function request() {
     if (!queued) { queued = true; requestAnimationFrame(frame); }
   }
+  function snap() { ys = scrollY; request(); }
 
   addEventListener("scroll", request, { passive: true });
-  addEventListener("resize", measure);
+  addEventListener("resize", () => { measure(); snap(); });
   reduce.addEventListener?.("change", measure);
   if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.querySelector("main"));
 
@@ -266,5 +293,10 @@
   load(1);
   const reveal = () => requestAnimationFrame(() => document.body.classList.remove("is-loading"));
   Promise.race([intro, new Promise((r) => setTimeout(r, 2600))]).then(reveal);
+  // Then fetch the rest of the cast in order, one scene at a time, so a fast
+  // scroll never reaches a room that has not arrived yet.
+  intro.then(async () => {
+    for (let i = 1; i < N; i++) await load(i);
+  });
   document.fonts?.ready.then(measure);
 })();
