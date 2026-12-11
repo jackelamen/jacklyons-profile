@@ -14,8 +14,8 @@
   "cx": 0.471,
   "headtop": 0.08,
   "scale": 0.538,
-  "figure_source": "s01.png",
-  "aspect_fix": 1.055
+  "figure_source": "gen7/edit2-s01-b.png",
+  "aspect_fix": 1.0
  },
  "s02": {
   "scene": "s02-teacher",
@@ -24,8 +24,8 @@
   "cx": 0.516,
   "headtop": 0.105,
   "scale": 0.54,
-  "figure_source": "s02.png",
-  "aspect_fix": 0.984
+  "figure_source": "gen7/edit2-s02-b.png",
+  "aspect_fix": 1.0
  },
  "s03": {
   "scene": "s03-dj",
@@ -34,8 +34,9 @@
   "cx": 0.486,
   "headtop": 0.069,
   "scale": 0.576,
-  "figure_source": "s03.png",
-  "aspect_fix": 1.209
+  "figure_source": "gen7/edit2-s03-b.png",
+  "aspect_fix": 1.0,
+  "front_source": "gen7/edit-decks-a.png (CDJs)"
  },
  "s04": {
   "scene": "s04-stage",
