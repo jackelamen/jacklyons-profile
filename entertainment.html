@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jack Lyons · Entertainment profile</title>
+<meta name="description" content="Entertainment profile of Jack “Zilla” Lyons: actor, filmmaker and rapper based in Seoul. Credits include When the Stars Gossip, Twenty-Five Twenty-One, Vincenzo, Penthouse, Seo Bok and Okja.">
+<meta name="theme-color" content="#0D1120">
+<link rel="stylesheet" href="life/fonts/fonts.css">
+<style>
+  :root {
+    --navy: #0D1120; --navy-2: #141A2E; --ink: #EEF0F4; --ink-soft: rgba(238, 240, 244, 0.78);
+    --ink-faint: rgba(238, 240, 244, 0.5); --rule: rgba(238, 240, 244, 0.14);
+    --amber: #F2A33A; --amber-ink: #1B1206;
+    --f-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --f-text: "Schibsted Grotesk", system-ui, sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --gutter: clamp(16px, 4vw, 56px);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--navy); color: var(--ink); font: 400 16px/1.55 var(--f-text); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: var(--amber); color: var(--amber-ink); }
+
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 10px var(--gutter); background: rgba(13, 17, 32, 0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+  .bar__mark { font: 800 1.25rem/1 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+  .bar nav { display: flex; align-items: center; gap: 20px; }
+  .bar nav a { font: 600 0.875rem/1 var(--f-text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .bar nav a:hover { color: var(--amber); }
+  .bar .cta { background: var(--amber); color: var(--amber-ink); padding: 0 16px; border-radius: 2px; }
+  .bar .cta:hover { color: var(--amber-ink); background: #F7B65A; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+  .kicker { font: 500 0.75rem/1.4 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin: 0; }
+  h1, h2 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; letter-spacing: 0.005em; margin: 0; }
+  h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 0.9; }
+  p { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
+
+  /* Cover */
+  .cover { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: end; padding-top: clamp(32px, 6vw, 72px); padding-bottom: clamp(48px, 7vw, 96px); }
+  .cover__img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; border-radius: 2px; filter: grayscale(1) contrast(1.05); }
+  .cover h1 { font-size: clamp(3.5rem, 8.5vw, 7.5rem); line-height: 0.84; margin: 16px 0 28px; }
+  .cover h1 span { color: var(--amber); }
+  .facts { margin: 0; border-top: 1px solid var(--rule); }
+  .facts div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .facts dt { font: 500 0.75rem/1.8 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+  .facts dd { margin: 0; color: var(--ink); }
+  .cover__cta { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 28px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: var(--amber); color: var(--amber-ink); font-weight: 600; text-decoration: none; border-radius: 2px; }
+  .btn:hover { background: #F7B65A; }
+  .link { font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--amber); padding-bottom: 2px; }
+  .link:hover { color: var(--amber); }
+
+  section { padding: clamp(48px, 7vw, 96px) 0; border-top: 1px solid var(--rule); }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+  .head p { max-width: 46ch; }
+
+  /* Credits */
+  .credits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px 28px; }
+  .credit figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 2px; background: var(--navy-2); }
+  .credit figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .credit:hover figure img { transform: scale(1.03); }
+  .credit__blank { display: grid; place-items: center; border: 1px solid var(--rule); background: radial-gradient(circle at 30% 20%, #1C2440, var(--navy-2)); }
+  .credit__blank span { font: 900 clamp(1.75rem, 3vw, 2.5rem)/0.9 var(--f-display); text-transform: uppercase; color: var(--ink-faint); text-align: center; padding: 0 16px; }
+  .credit__meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font: 500 0.75rem/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+  .credit__meta b { color: var(--amber); font-weight: 500; }
+  .credit h3 { font: 700 1.375rem/1.2 var(--f-text); margin: 6px 0 4px; }
+  .credit .role { color: var(--ink); font-weight: 600; }
+  .credit .with { font-size: 0.9375rem; margin-top: 4px; }
+
+  /* Galleries */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .grid figure { margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: var(--navy-2); }
+  .grid img { width: 100%; height: 100%; object-fit: cover; }
+
+  .music { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .music .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+  .music h3 { font: 700 1.375rem/1.2 var(--f-text); margin: 6px 0 10px; }
+
+  .portraits { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 12px; align-items: stretch; }
+  .portraits figure { margin: 0; overflow: hidden; border-radius: 2px; }
+  .portraits img { width: 100%; height: 100%; object-fit: cover; }
+  .portraits .bw img { filter: grayscale(1); }
+
+  .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+  .contact ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 1.125rem; }
+  .contact a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .contact a:hover { color: var(--amber); border-color: var(--amber); }
+  footer { padding: 32px 0 48px; font-size: 0.8125rem; color: var(--ink-faint); }
+  footer a { color: var(--ink-soft); }
+
+  @media (max-width: 860px) {
+    .cover { grid-template-columns: 1fr; align-items: start; }
+    .cover__img { aspect-ratio: 4 / 4.4; }
+    .facts div { grid-template-columns: 6.5rem 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .music { grid-template-columns: 1fr; }
+    .portraits { grid-template-columns: 1fr 1fr; }
+    .portraits figure:last-child { grid-column: 1 / -1; }
+    .bar nav .hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .credit figure img { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="bar__mark" href="./">Jack Lyons</a>
+  <nav aria-label="Profile">
+    <a class="hide-sm" href="#credits">Credits</a>
+    <a class="hide-sm" href="#music">Music</a>
+    <a href="resume.html">Résumé</a>
+    <a class="cta" href="#contact">Casting contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap cover">
+    <img class="cover__img" src="life/assets/ep/cover.webp" width="1200" height="1665" alt="Black and white portrait of Jack Lyons, hand on his chin, looking into the camera">
+    <div>
+      <p class="kicker">Entertainment profile · Fall 2025</p>
+      <h1>Jack <span>“Zilla”</span> Lyons</h1>
+      <dl class="facts">
+        <div><dt>Talents</dt><dd>Actor, filmmaker, rapper</dd></div>
+        <div><dt>Based in</dt><dd>Seoul, South Korea, since 2010</dd></div>
+        <div><dt>Height</dt><dd>186 cm</dd></div>
+        <div><dt>Skills</dt><dd>Boxing, Muay Thai, DJing, photography</dd></div>
+        <div><dt>Screen work</dt><dd>Korean film and television since 2014, alongside Lee Min-ho, Kim Tae-ri, Song Joong-ki, Gong Yoo and Ha Jung-woo</dd></div>
+      </dl>
+      <div class="cover__cta">
+        <a class="btn" href="#contact">Casting contact</a>
+        <a class="link" href="#credits">See the credits</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="credits">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="kicker">Acting profile</p><h2>Television &amp; film</h2></div>
+        <p>Authority figures, enforcers and international characters, with the action skills to back them up.</p>
+      </div>
+      <ol class="credits">
+        <li class="credit">
+          <figure><img src="life/assets/ep/stars-gossip.webp" width="1000" height="629" loading="lazy" alt="Jack Lyons in a suit in When the Stars Gossip"></figure>
+          <div class="credit__meta"><b>2025</b><span>tvN</span></div>
+          <h3>When the Stars Gossip</h3>
+          <p class="role">Director of the IOU</p>
+          <p class="with">Starring Lee Min-ho, Gong Hyo-jin · Directed by Park Shin-woo</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/twenty-five.webp" width="375" height="231" loading="lazy" alt="Jack Lyons in Twenty-Five Twenty-One"></figure>
+          <div class="credit__meta"><b>2022</b><span>tvN</span></div>
+          <h3>Twenty-Five Twenty-One</h3>
+          <p class="role">Jack, fireman</p>
+          <p class="with">Starring Nam Joo-hyuk, Kim Tae-ri · Directed by Jung Ji-hyun</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/seo-bok.webp" width="866" height="536" loading="lazy" alt="Jack Lyons as a mercenary in Seo Bok"></figure>
+          <div class="credit__meta"><b>2021</b><span>Film</span></div>
+          <h3>Seo Bok</h3>
+          <p class="role">Mercenary</p>
+          <p class="with">Starring Park Bo-gum, Gong Yoo · Directed by Lee Yong-ju</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/penthouse.webp" width="1000" height="620" loading="lazy" alt="Jack Lyons as a New York gang boss in Penthouse"></figure>
+          <div class="credit__meta"><b>2021</b><span>SBS</span></div>
+          <h3>Penthouse</h3>
+          <p class="role">New York gang boss</p>
+          <p class="with">Starring Kim So-yeon</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/vincenzo.webp" width="1000" height="620" loading="lazy" alt="Jack Lyons as a hitman in Vincenzo"></figure>
+          <div class="credit__meta"><b>2021</b><span>tvN</span></div>
+          <h3>Vincenzo</h3>
+          <p class="role">Hitman</p>
+          <p class="with">Starring Song Joong-ki</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/stove-league.webp" width="375" height="231" loading="lazy" alt="Jack Lyons as Miles in Stove League"></figure>
+          <div class="credit__meta"><b>2019</b><span>SBS</span></div>
+          <h3>Stove League</h3>
+          <p class="role">Miles</p>
+          <p class="with">Starring Namgoong Min</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/cops.webp" width="1000" height="634" loading="lazy" alt="Jack Lyons as Jay Dee in Miss and Mrs. Cops"></figure>
+          <div class="credit__meta"><b>2019</b><span>Film</span></div>
+          <h3>Miss &amp; Mrs. Cops <span lang="ko">(걸캅스)</span></h3>
+          <p class="role">Jay Dee</p>
+          <p class="with">Starring Ra Mi-ran, Lee Sung-kyung · Directed by Jung Da-won</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/pmc.webp" width="1000" height="634" loading="lazy" alt="Jack Lyons as Nelson in PMC: The Bunker"></figure>
+          <div class="credit__meta"><b>2018</b><span>Film</span></div>
+          <h3>PMC: The Bunker</h3>
+          <p class="role">Nelson</p>
+          <p class="with">Starring Ha Jung-woo, Lee Sun-kyun · Directed by Kim Byung-woo</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/okja.webp" width="1000" height="616" loading="lazy" alt="Jack Lyons in Okja"></figure>
+          <div class="credit__meta"><b>2017</b><span>Film</span></div>
+          <h3>Okja</h3>
+          <p class="with">Directed by Bong Joon-ho</p>
+        </li>
+        <li class="credit">
+          <figure class="credit__blank" aria-hidden="true"><span>Intimate Enemies</span></figure>
+          <div class="credit__meta"><b>2015</b><span>Film</span></div>
+          <h3>Intimate Enemies</h3>
+          <p class="with">Starring Ryoo Seung-bum</p>
+        </li>
+        <li class="credit">
+          <figure><img src="life/assets/ep/big-match.webp" width="1000" height="627" loading="lazy" alt="Jack Lyons in Big Match"></figure>
+          <div class="credit__meta"><b>2014</b><span>Film</span></div>
+          <h3>Big Match</h3>
+          <p class="with">Starring Lee Jung-jae</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="commercials">
+    <div class="wrap">
+      <div class="head"><div><p class="kicker">Commercial stills</p><h2>On camera for brands</h2></div></div>
+      <div class="grid">
+        <figure><img src="life/assets/ep/com-1.webp" loading="lazy" alt="Commercial still of Jack Lyons"></figure>
+        <figure><img src="life/assets/ep/com-2.webp" loading="lazy" alt="Commercial still of Jack Lyons"></figure>
+        <figure><img src="life/assets/ep/com-3.webp" loading="lazy" alt="Commercial still of Jack Lyons"></figure>
+        <figure><img src="life/assets/ep/com-4.webp" loading="lazy" alt="Commercial still of Jack Lyons"></figure>
+        <figure><img src="life/assets/ep/com-5.webp" loading="lazy" alt="Commercial still of Jack Lyons"></figure>
+        <figure><img src="life/assets/ep/com-6.webp" loading="lazy" alt="Commercial still of Jack Lyons"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="music">
+    <div class="wrap">
+      <div class="head"><div><p class="kicker">Music highlights</p><h2>Zilla on the mic</h2></div></div>
+      <div class="music">
+        <div>
+          <p class="kicker">2020 · Mnet</p>
+          <h3><i>Do You Know Hip Hop?</i></h3>
+          <p>Invited as a guest performer on Mnet’s hip-hop television program, performing alongside his collaborator and longtime friend Onesun.</p>
+          <div class="grid">
+            <figure><img src="life/assets/ep/dykhh-1.webp" loading="lazy" alt="Jack Lyons on Do You Know Hip Hop?"></figure>
+            <figure><img src="life/assets/ep/dykhh-2.webp" loading="lazy" alt="Jack Lyons on Do You Know Hip Hop?"></figure>
+          </div>
+        </div>
+        <div>
+          <p class="kicker">2015 · Vocal feature</p>
+          <h3>EXID, “Hot Pink”</h3>
+          <p>Recorded vocals for K-pop producer Shinsadong Tiger on EXID’s chart-topping single, and appeared in the group’s music video.</p>
+          <div class="grid">
+            <figure><img src="life/assets/ep/exid-1.webp" loading="lazy" alt="Still from the Hot Pink music video"></figure>
+            <figure><img src="life/assets/ep/exid-2.webp" loading="lazy" alt="Still from the Hot Pink music video"></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portraits">
+    <div class="wrap">
+      <div class="head"><div><p class="kicker">Portraits</p><h2>Headshots</h2></div></div>
+      <div class="portraits">
+        <figure class="bw"><img src="life/assets/ep/portrait-fist.webp" loading="lazy" alt="Black and white portrait of Jack Lyons throwing a punch toward the camera"></figure>
+        <figure class="bw"><img src="life/assets/ep/portrait-cap.webp" loading="lazy" alt="Black and white portrait of Jack Lyons in a cap and tie"></figure>
+        <figure><img src="life/assets/ep/portrait-color.webp" loading="lazy" alt="Colour portrait of Jack Lyons in a bucket hat"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="kicker">Casting &amp; bookings</p>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:realjackzilla@gmail.com?subject=Casting%20enquiry">realjackzilla@gmail.com</a></li>
+          <li><a href="https://instagram.com/realjackzilla" rel="noopener">Instagram @realjackzilla</a></li>
+        </ul>
+      </div>
+      <a class="btn" href="./">Read Jack’s full story</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Jack E. Lyons · Stills are from the productions listed and belong to their respective rights holders. · <a href="./">jacklyons</a> · <a href="resume.html">Résumé</a></p>
+</footer>
+
+</body>
+</html>
