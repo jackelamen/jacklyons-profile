@@ -23,7 +23,7 @@
   if (reduce || !("IntersectionObserver" in window)) return;
   root.classList.add("js");
   const targets = document.querySelectorAll(
-    ".head, .service, .split__copy, .sprint li, .ledger, .record__img, .co, .why li, .story__inner, .contact__inner"
+    ".head, .tile, .split__copy, .record__list, .record__img, .cos, .why li, .story__inner, .contact__inner"
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
