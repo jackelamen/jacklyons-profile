@@ -101,6 +101,13 @@
   "aspect_fix": 1.02
  },
  "s08": {
-  "plate_source": "gen11/s08-a.png (closing night edit of the FAME CN venue)"
+  "plate_source": "gen15/office-b.png (FAME office after the shutdown, April 2020)"
+ },
+ "s08b": {
+  "scene": "s08b-student",
+  "plate_source": "gen15/sB0.png",
+  "figure_source": "gen15/sB1.png (full-frame, at the desk)",
+  "front_source": "gen15/sB2.png (chair back)",
+  "fullframe_fig": true
  }
 }

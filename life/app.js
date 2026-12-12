@@ -32,7 +32,8 @@
   const N = scenes.length;
   const QUIET = scenes.findIndex((s) => s.id === "s08");
   const PEAK = scenes.findIndex((s) => s.id === "s04");
-  const PIVOT = scenes.findIndex((s) => s.id === "s09");
+  // The pivot is the forced turn after FAME closes: into the year of relearning.
+  const PIVOT = scenes.findIndex((s) => s.id === "s08b");
   const turn = $("#turn");
   const turnA = $(".turn__line--a"), turnB = $(".turn__line--b");
   const turnTitle = $(".turn__title"), turnFrom = $(".turn__from"), turnTo = $(".turn__to");
@@ -168,7 +169,7 @@
     let from = -1, to = -1, t = 0;
     if (!reduce.matches) {
       for (let i = 1; i < N; i++) {
-        // The pivot into global trade gets the longest, slowest change on the page.
+        // The pivot out of FAME gets the longest, slowest change on the page.
         const a = tops[i] - vh * (i === PIVOT ? 1.7 : 0.92), b = tops[i] - vh * (i === PIVOT ? 0.1 : 0.18);
         if (y > a && y < b) { from = i - 1; to = i; t = (y - a) / (b - a); break; }
       }
@@ -205,7 +206,10 @@
         const rise = ease(clamp((t - 0.62) / 0.38));
         clipV(inc.plate, open);
         clipV(inc.mid, open);
-        clipV(inc.fig, rise);
+        // Jack fades up whole once the room is open: no band across him.
+        clipV(inc.fig, 1);
+        clipV(inc.front, 1);
+        fade(inc.front, rise);
         fade(inc.plate, open > 0 ? 1 : 0);
         fade(inc.mid, open > 0 ? 1 : 0);
         fade(inc.fig, rise);
