@@ -3,371 +3,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jack Lyons</title>
-<meta name="description" content="Jack Lyons: former CNN journalist, Seoul DJ, rapper, actor, podcaster and producer, now a market-entry strategist connecting Korea, ASEAN, the United States and Europe.">
+<title>Jack Lyons · Business enabler, Korea and Southeast Asia</title>
+<meta name="description" content="Jack Lyons helps international companies enter Korea, and Korean companies grow across Southeast Asia, the United States and Europe. Based in Seoul since 2010. Co-founder of Signal Seven Partners.">
 <meta name="theme-color" content="#0D1120">
 <link rel="preload" href="life/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="life/fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="life/assets/s/s00-plate.webp" media="(min-width: 861px)">
-<link rel="preload" as="image" href="life/assets/s/s00-fig.webp" media="(min-width: 861px)">
-<link rel="preload" as="image" href="life/assets/s/s00-plate-m.webp" media="(max-width: 860px)">
-<link rel="preload" as="image" href="life/assets/s/s00-fig-m.webp" media="(max-width: 860px)">
+<link rel="preload" as="image" href="life/assets/home/hero-wide.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="life/assets/home/hero-m.webp" media="(max-width: 860px)">
 <link rel="stylesheet" href="life/fonts/fonts.css">
-<link rel="stylesheet" href="life/app.css">
+<link rel="stylesheet" href="life/home.css">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="is-loading">
+<body>
 
-<a class="skip" href="#s01">Skip to the story</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ======================================================================
-     THE STAGE
-     One fixed proscenium for the whole page. Each scene is a "set" built
-     from separate planes: plate (the room), word (type between planes),
-     mid (people and props), fig (Jack), front (anything in front of him).
-     app.js swaps sets with a scroll-scrubbed seam. Decorative: the story
-     itself is in <main>.
-     ====================================================================== -->
-<div class="stage" id="stage" aria-hidden="true">
-  <div class="set" data-set="s00">
-    <div class="L L-plate"><img data-src="s00-plate" alt=""></div>
-    <div class="L L-mid"><img data-src="s00-mid" alt=""></div>
-    <div class="L L-fig"><img data-src="s00-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s01">
-    <div class="L L-plate"><img data-src="s01-plate" alt=""></div>
-    <div class="L L-mid"><img data-src="s01-mid" alt=""></div>
-    <div class="L L-fig"><img data-src="s01-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s02">
-    <div class="L L-plate"><img data-src="s02-plate" alt=""></div>
-    <div class="L L-fig"><img data-src="s02-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s03">
-    <div class="L L-plate"><img data-src="s03-plate" alt=""></div>
-    <div class="L L-fig"><img data-src="s03-fig" alt=""></div>
-    <div class="L L-front"><img data-src="s03-mid" alt=""></div>
-  </div>
-  <div class="set" data-set="s04">
-    <div class="L L-plate"><img data-src="s04-plate" alt=""></div>
-    <div class="L L-word L-word--ko"><span lang="ko">소리질러</span></div>
-    <div class="L L-mid"><img data-src="s04-mid" alt=""></div>
-    <div class="L L-fig"><img data-src="s04-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s05">
-    <div class="L L-plate"><img data-src="s05-plate" alt=""></div>
-    <div class="L L-fig"><img data-src="s05-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s06">
-    <div class="L L-plate"><img data-src="s06-plate" alt=""></div>
-    <div class="L L-fig"><img data-src="s06-fig" alt=""></div>
-    <div class="L L-front"><img data-src="s06-front" alt=""></div>
-  </div>
-  <div class="set" data-set="s07">
-    <div class="L L-plate"><img data-src="s07-plate" alt=""></div>
-    <div class="L L-mid"><img data-src="s07-mid" alt=""></div>
-    <div class="L L-fig"><img data-src="s07-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s07b">
-    <div class="L L-plate"><img data-src="s07b-plate" alt=""></div>
-    <div class="L L-mid"><img data-src="s07b-mid" alt=""></div>
-    <div class="L L-fig"><img data-src="s07b-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s08">
-    <div class="L L-plate"><img data-src="s08-plate" alt=""></div>
-  </div>
-  <div class="set" data-set="s09">
-    <div class="L L-plate"><img data-src="s09-plate" alt=""></div>
-    <div class="L L-mid"><img data-src="s09-mid" alt=""></div>
-    <div class="L L-fig"><img data-src="s09-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s10">
-    <div class="L L-plate"><img data-src="s10-plate" alt=""></div>
-    <div class="L L-mid"><img data-src="s10-mid" alt=""></div>
-    <div class="L L-fig"><img data-src="s10-fig" alt=""></div>
-  </div>
-  <div class="set" data-set="s11">
-    <div class="L L-plate"><img data-src="s11-plate" alt=""></div>
-    <div class="L L-mid"><img data-src="s11-mid" alt=""></div>
-    <div class="L L-fig"><img data-src="s11-fig" alt=""></div>
-  </div>
-
-  <div class="seam" id="seam"></div>
-  <div class="turn" id="turn">
-    <span class="turn__line turn__line--a"></span>
-    <span class="turn__line turn__line--b"></span>
-    <p class="turn__title">The pivot</p>
-    <p class="turn__from">Seoul nightlife · 2020</p>
-    <p class="turn__to">Global trade · 2021 →</p>
-  </div>
-  <div class="scrim" id="scrim"></div>
-  <div class="grain"></div>
-</div>
-
-<!-- ============================ CHROME ============================ -->
-<header class="bar">
-  <a class="bar__mark" href="#s00" aria-label="Jack Lyons, back to the top">Jack Lyons</a>
-  <nav class="bar__nav" aria-label="Quick links">
-    <a class="bar__link" href="resume.html">Résumé</a>
-    <a class="bar__cta" href="#s11">Work with Jack</a>
+<header class="bar" id="bar">
+  <a class="bar__mark" href="./" aria-label="Jack Lyons, home">Jack Lyons</a>
+  <nav class="bar__nav" aria-label="Main">
+    <a class="bar__link hide-md" href="#services">What I do</a>
+    <a class="bar__link hide-md" href="#method">How I work</a>
+    <a class="bar__link hide-md" href="#companies">Companies</a>
+    <a class="bar__link hide-md" href="#record">Track record</a>
+    <a class="bar__story" href="story.html">My story</a>
+    <a class="bar__cta" href="#contact">Work with me</a>
   </nav>
 </header>
 
-<nav class="cast" id="cast" aria-label="Roles">
-  <span class="cast__as" aria-hidden="true">Jack Lyons as</span>
-  <ol class="cast__list" id="castList">
-    <li><a href="#s00" data-cast="0">Himself</a></li>
-    <li><a href="#s01" data-cast="1">The Journalist</a></li>
-    <li><a href="#s02" data-cast="2">The Teacher</a></li>
-    <li><a href="#s03" data-cast="3">DJ Zilla</a></li>
-    <li><a href="#s04" data-cast="4">Zilla on the mic</a></li>
-    <li><a href="#s05" data-cast="5">The Actor</a></li>
-    <li><a href="#s06" data-cast="6">The Host</a></li>
-    <li><a href="#s07" data-cast="7">The Producer</a></li>
-    <li><a href="#s07b" data-cast="8">The Connector</a></li>
-    <li><a href="#s08" data-cast="9">Intermission</a></li>
-    <li><a href="#s09" data-cast="10">The Dealmaker</a></li>
-    <li><a href="#s10" data-cast="11">The Founder</a></li>
-    <li><a href="#s11" data-cast="12">Your local ally</a></li>
-  </ol>
-</nav>
+<main id="main">
 
-<main>
-
-  <!-- ===== 00  HIMSELF ===== -->
-  <section class="scene scene--hero" id="s00" data-side="left">
-    <div class="copy">
-      <p class="meta">Seoul, South Korea · since 2010</p>
-      <h1 class="hero__name">
-        <span class="hero__line">Jack</span>
-        <span class="hero__line hero__line--nick">Lyons</span>
-      </h1>
-      <p class="lede">Global brands need local allies. Jack Lyons makes those connections across Korea, ASEAN, the United States and Europe.</p>
-      <nav class="hero__links" aria-label="Go straight to">
-        <div class="hero__group">
-          <p class="hero__label">Business</p>
-          <ul>
-            <li><a href="https://signal7partners.com" rel="noopener">Signal Seven Partners</a></li>
-            <li><a href="http://the2xproject.com" rel="noopener">The 2X Project</a></li>
-            <li><a href="mailto:hello@jelyons.com?subject=Working%20together">hello@jelyons.com</a></li>
-          </ul>
-        </div>
-        <div class="hero__group">
-          <p class="hero__label">Portfolio</p>
-          <ul>
-            <li><a href="entertainment.html">Entertainment profile</a></li>
-            <li><a href="https://jelyons.com/film" rel="noopener">Film &amp; TV</a></li>
-            <li><a href="https://jelyons.com/photography" rel="noopener">Photography</a></li>
-            <li><a href="https://jelyons.com/sori-zilla-radio" rel="noopener">SoriZilla Radio</a></li>
-          </ul>
-        </div>
-        <div class="hero__group">
-          <p class="hero__label">Résumé</p>
-          <ul>
-            <li><a href="resume.html">Read the résumé</a></li>
-            <li><a href="#s05">Acting credits</a></li>
-            <li><a href="#s10">Current ventures</a></li>
-          </ul>
-        </div>
-      </nav>
-      <a class="hero__go" href="#s01"><span class="hero__go-ring" aria-hidden="true"></span><span class="hero__go-text"><span class="hero__go-main">Scroll for the story</span><span class="hero__go-sub">CNN to Seoul to global trade, in twelve scenes</span></span></a>
-      <a class="hero__cue" href="#s01" aria-hidden="true" tabindex="-1"><span>Scroll</span><i></i></a>
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <picture class="hero__bg">
+      <source media="(max-width: 860px)" srcset="life/assets/home/hero-m.webp">
+      <img src="life/assets/home/hero-wide.webp" width="2400" height="1350" alt="Jack Lyons in a white shirt and tie on a rooftop above Seoul at night">
+    </picture>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <p class="kicker">Business enabler · Seoul, South Korea</p>
+      <h1 class="hero__title">Global brands need <span>local allies.</span></h1>
+      <p class="hero__lede">I’m Jack Lyons. I help international companies enter Korea, and Korean companies grow across Southeast Asia, the United States and Europe. I do the part most advisers skip: finding the right partners and getting you to a signed first deal.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--amber" href="#contact">Book a discovery call</a>
+        <a class="btn btn--ghost" href="story.html"><span class="play" aria-hidden="true"></span>My story</a>
+      </div>
     </div>
   </section>
 
-  <!-- ===== 01  THE JOURNALIST ===== -->
-  <section class="scene" id="s01" data-side="left">
-    <div class="copy">
-      <p class="meta">The Journalist · CNN, Atlanta · 2005–2010</p>
-      <h2>Calm when everything is live.</h2>
-      <p>Jack earned a B.A. in Communication Studies from Morgan State University in 2004 and went straight to CNN in Atlanta. As a video journalist he worked the studio floor, looking after on-set guests and directing anchors and crew during live broadcasts. In 2006 he was promoted to Satellite Feeds Coordinator, watching video arrive from CNN affiliates around the world.</p>
-      <p>In the CNN Productions documentary unit he worked as associate producer, production assistant and photojournalist, and produced pieces for CNN.com. The newsroom gave him two skills he still uses: composure under a live clock, and a working map of how stories, people and pictures move across borders.</p>
+  <!-- ============================== PROOF ============================= -->
+  <section class="proof" aria-label="At a glance">
+    <div class="wrap proof__grid">
+      <div><b>Since 2010</b><span>Living and working in Seoul</span></div>
+      <div><b>90 days</b><span>From first call to a signed partner or pilot</span></div>
+      <div><b>Seoul · Singapore · KL</b><span>On the ground where the deals happen</span></div>
+      <div><b>Both directions</b><span>Into Korea, and out into the world</span></div>
     </div>
   </section>
 
-  <!-- ===== 02  THE TEACHER ===== -->
-  <section class="scene" id="s02" data-side="left">
-    <div class="copy">
-      <p class="meta">The Teacher · Seoul · 2010–2013</p>
-      <h2>First night over Seoul.</h2>
-      <p>In 2010 Jack moved to Seoul, the city that has been home ever since. For three years he taught English to elementary students, grades one through six, with the Seoul Metropolitan Office of Education.</p>
-      <p>Teaching put him inside Korean institutions and neighbourhoods in a way few foreign executives ever see. Every venture that came later runs on that local knowledge.</p>
-    </div>
-  </section>
-
-  <!-- ===== 03  THE DJ ===== -->
-  <section class="scene" id="s03" data-side="left">
-    <div class="copy">
-      <p class="meta">DJ Zilla · hip-hop · Hongdae &amp; Itaewon · 2012</p>
-      <h2>Sori Zilla.</h2>
-      <p>Outside the classroom he taught himself to DJ, playing hip-hop in bars and clubs across Seoul, and started hosting his own parties in Itaewon and Hongdae. Behind the decks, he went by Zilla.</p>
-      <blockquote class="pull">
-        <p>In 2012 he named the whole thing Sori Zilla, from the Korean <i lang="ko-Latn">sori-jilleo</i>, the shout a musician throws to a crowd. Make some noise.</p>
-      </blockquote>
-      <p>The idea under the name hasn't changed: push people to stand out in whatever they are passionate about.</p>
-    </div>
-  </section>
-
-  <!-- ===== 04  THE RAPPER (peak) ===== -->
-  <section class="scene scene--peak" id="s04" data-side="right">
-    <div class="peak__call">
-      <p class="meta">Zilla on the mic · underground hip-hop, Korea</p>
-      <h2 class="peak__head"><span>Make</span> <span>some</span> <span>noise.</span></h2>
-    </div>
-    <div class="copy copy--peak">
-      <p>Hosting the parties handed him the microphone. From his first performance he knew rapping was for him, and he came up as Zilla in Korea’s underground hip-hop scene. He never released an album of his own, but he has been featured on several songs and has performed at concerts and festivals all over Korea.</p>
-      <dl class="facts">
-        <div><dt>2015</dt><dd>Recorded vocals for producer Shinsadong Tiger on EXID’s chart-topping single “Hot Pink”, and appeared in the music video.</dd></div>
-        <div><dt>2020</dt><dd>Guest performer on Mnet’s <i>Do You Know Hip Hop?</i>, alongside his longtime collaborator Onesun.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ===== 05  THE ACTOR ===== -->
-  <section class="scene scene--credits" id="s05" data-side="right">
-    <div class="copy">
-      <p class="meta">The Actor · Korean film &amp; television · 2014–present</p>
-      <h2>Mercenaries, hitmen, a gang boss, and one fireman.</h2>
-      <p>Jack began acting professionally in Korea in 2014. His height, screen presence and action skills, backed by boxing and Muay Thai, made him a recurring choice for authority figures, enforcers and international characters. He has worked alongside leading Korean actors and directors, including Bong Joon-ho.</p>
-      <table class="credits">
-        <caption class="visually-hidden">Selected film and television credits</caption>
-        <thead><tr><th scope="col">Year</th><th scope="col">Production</th><th scope="col">Role</th></tr></thead>
-        <tbody>
-          <tr><td>2026</td><td><i>Outback</i> (K-drama, in production)</td><td>Gang One</td></tr>
-          <tr><td>2025</td><td><i>When the Stars Gossip</i> (tvN)</td><td>Director of the IOU</td></tr>
-          <tr><td>2022</td><td><i>Twenty-Five Twenty-One</i> (tvN)</td><td>Jack, fireman</td></tr>
-          <tr><td>2021</td><td><i>Seo Bok</i></td><td>Mercenary</td></tr>
-          <tr><td>2021</td><td><i>Penthouse</i> (SBS)</td><td>New York gang boss</td></tr>
-          <tr><td>2021</td><td><i>Vincenzo</i></td><td>Hitman</td></tr>
-          <tr><td>2019</td><td><i>Stove League</i> (SBS)</td><td>Miles</td></tr>
-          <tr><td>2019</td><td><i>Miss &amp; Mrs. Cops</i></td><td>Jay Dee</td></tr>
-          <tr><td>2018</td><td><i>PMC: The Bunker</i></td><td>Nelson</td></tr>
-          <tr><td>2017</td><td><i>Okja</i>, dir. Bong Joon-ho</td><td>Cast</td></tr>
-          <tr><td>2015</td><td><i>Intimate Enemies</i></td><td>Cast</td></tr>
-          <tr><td>2014</td><td><i>Big Match</i></td><td>Cast</td></tr>
-        </tbody>
-      </table>
-      <p><a class="more" href="entertainment.html">Full entertainment profile</a></p>
-    </div>
-  </section>
-
-  <!-- ===== 06  THE HOST ===== -->
-  <section class="scene" id="s06" data-side="left">
-    <div class="copy">
-      <p class="meta">The Host · SoriZilla Radio</p>
-      <h2>Mixes, moods, and the occasional rant.</h2>
-      <p>The DJ habit never left; it moved online. SoriZilla Radio was his music podcast, where the mixes, the tracks and the talk in between lived, with his broadcast training behind the microphone.</p>
-      <ol class="ledger">
-        <li><span class="ledger__y">Mixes</span><span class="ledger__w"><b>Summer Chill · Today’s Dopeness · Matters of the Heart</b></span></li>
-        <li><span class="ledger__y">Feature</span><span class="ledger__w"><b>Baselines: Schoolboy Q</b></span></li>
-        <li><span class="ledger__y">Series</span><span class="ledger__w"><b>Groove LYFE, episodes 1 to 4</b></span></li>
+  <!-- ============================ SERVICES ============================ -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">What I do</p>
+        <h2>I get companies into the room, then into business.</h2>
+        <p class="head__sub">Every engagement ends with something you can count: a distributor, a pilot, a signed MOU, a first order. Not a slide deck.</p>
+      </div>
+      <ol class="services">
+        <li class="service">
+          <span class="service__n">01</span>
+          <h3>Enter Korea</h3>
+          <p>For international software and consumer brands. I test real demand, map the regulatory path, and put you in front of the partners and distributors who can sign. Korea runs on Naver, Coupang, KakaoTalk and local payments, so your plan has to as well.</p>
+        </li>
+        <li class="service">
+          <span class="service__n">02</span>
+          <h3>Grow beyond Korea</h3>
+          <p>For Korean companies heading to Southeast Asia, the United States or Europe. Market choice, trade shows, investor and distributor pitches, and a local presence before you hire one. I’ve opened a Singapore branch and run it as CEO.</p>
+        </li>
+        <li class="service">
+          <span class="service__n">03</span>
+          <h3>Get on the shelf</h3>
+          <p>Korean products onto Southeast Asian shelves through Haemun, and e-commerce growth through BEE, Innsbruck’s brand enabler, where I lead overseas business.</p>
+        </li>
+        <li class="service">
+          <span class="service__n">04</span>
+          <h3>Bring US brands to Asia</h3>
+          <p>Through The 2X Project, I advise American brands on where to start in Asia, who to partner with, and what to change before they launch.</p>
+        </li>
       </ol>
-      <p><a class="more" href="https://jelyons.com/sori-zilla-radio" rel="noopener">Listen to SoriZilla Radio</a></p>
-      <p>He also co-hosted a short run of <i>Creative Seoul Sessions</i> with Kim Si Eun, talking with creative professionals in Seoul, and today co-hosts <i>The Bridge Room</i> with Jungwoo Song, a bilingual YouTube channel about Korea and the world.</p>
     </div>
   </section>
 
-  <!-- ===== 07  THE PRODUCER ===== -->
-  <section class="scene" id="s07" data-side="right">
-    <div class="copy">
-      <p class="meta">The Producer · Entourage Seoul &amp; FAME · 2015–2019</p>
-      <h2>Small rooms, independent artists, full houses.</h2>
-      <p>In 2015 he joined nightlife startup Entourage Seoul as Chief Operations Officer. In 2016 he co-founded FAME Entertainment Group with his partner Ray Roberts, named for Fashion, Art, Music and Entertainment, and built it around independent artists: rappers, singers, bands, dancers and DJs who deserved a real stage and a crowd that showed up.</p>
-      <ol class="ledger">
-        <li><span class="ledger__y">2016</span><span class="ledger__w"><b>Grace at Club Lucidream</b> A concert in Itaewon for the New York rapper, fresh off Mnet’s <i>Unpretty Rapstar</i>.</span></li>
-        <li><span class="ledger__y">2016</span><span class="ledger__w"><b>FAME: Live</b> The first show under the FAME name, at Boogie Woogie on Gyeongnidan-gil: singers, dancers, rappers and models on one bill.</span></li>
-        <li><span class="ledger__y">2017</span><span class="ledger__w"><b>Golden Mic Battle</b> A hip-hop competition between eight Seoul universities, three months at Club Crack in Hongdae.</span></li>
-        <li><span class="ledger__y">2017</span><span class="ledger__w"><b>FAME FEST</b> A year-end mini festival at House of Redrock in Hongdae for independent rock, soul, hip-hop and R&amp;B acts.</span></li>
+  <aside class="band" aria-label="Book a call">
+    <div class="wrap band__inner">
+      <p class="band__text"><b>Have a market in mind?</b> Thirty minutes is enough to tell whether I can help.</p>
+      <a class="btn btn--dark btn--lg" href="#contact">Book a discovery call</a>
+    </div>
+  </aside>
+
+  <!-- ============================= METHOD ============================= -->
+  <section class="section section--image" id="method">
+    <div class="split">
+      <figure class="split__img">
+        <img src="life/assets/home/boardroom-m.webp" srcset="life/assets/home/boardroom-m.webp 1400w, life/assets/home/boardroom.webp 2400w" sizes="(max-width: 860px) 100vw, 50vw" width="2400" height="1350" loading="lazy" alt="Jack Lyons in a Seoul boardroom overlooking the Han River at dusk">
+      </figure>
+      <div class="split__copy">
+        <p class="kicker">How I work</p>
+        <h2>Validation, not reports.</h2>
+        <p>At Signal Seven Partners we check seven signals before you spend real money in a new market, then run a 90-day sprint to your first commitment.</p>
+        <ol class="signals">
+          <li><b>Market</b><span>Does anyone actually want this?</span></li>
+          <li><b>Cultural</b><span>Do they understand your value?</span></li>
+          <li><b>Regulatory</b><span>Can you legally operate here?</span></li>
+          <li><b>Partner</b><span>Are the right local partners there?</span></li>
+          <li><b>Capital</b><span>Is it worth the investment?</span></li>
+          <li><b>Risk</b><span>What haven’t you seen coming?</span></li>
+          <li><b>Velocity</b><span>How fast can you get paid?</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="wrap">
+      <ol class="sprint" aria-label="The 90-day sprint">
+        <li><span class="sprint__days">Days 1–30</span><h3>Signal audit</h3><p>A deep look at all seven signals: where the friction is, and where your unfair advantages are.</p></li>
+        <li><span class="sprint__days">Days 31–60</span><h3>Trusted engagement</h3><p>Warm introductions to the partners that matter, through networks built over sixteen years in the region. Real feedback, real intent.</p></li>
+        <li><span class="sprint__days">Days 61–90</span><h3>Execution pilot</h3><p>We negotiate the first MOU, pilot or order, so you leave the quarter with revenue or a signed commitment.</p></li>
       </ol>
-      <p>Alongside the shows came Hip Hop Thursdays, the Obey My Mic series in Hongdae, pool parties at the Hamilton Hotel and promotion for clubs across Itaewon.</p>
     </div>
   </section>
 
-  <!-- ===== 07b  THE CONNECTOR ===== -->
-  <section class="scene" id="s07b" data-side="left">
-    <div class="copy">
-      <p class="meta">The Connector · FAME Creators Network · 2018–2020</p>
-      <h2>FAME First Fridays.</h2>
-      <p>In 2018 he launched the FAME Creators Network in Hongdae: a community and consultancy for people trying to make a living from creative work. From 2019, FAME First Fridays filled a room in Itaewon once a month with singers, rappers, DJs, painters, dancers, models, designers, filmmakers and photographers, there to network, perform, exhibit and meet each other.</p>
-      <p>FAME ran on three ideas: entertainment, education and empowerment. Jack’s mission was to retire the starving-artist stereotype. Art and creativity, he argued, are as valuable as medicine and law, and creative careers shouldn’t be talked out of existence by the perception of risk.</p>
-      <p><a class="more" href="https://www.youtube.com/@famecreatorsnetwork3404" rel="noopener">FAME Creators Network on YouTube</a></p>
+  <!-- ============================= RECORD ============================= -->
+  <section class="section" id="record">
+    <div class="wrap record">
+      <div class="record__copy">
+        <div class="head">
+          <p class="kicker">Track record</p>
+          <h2>Where I’ve done it.</h2>
+        </div>
+        <ol class="ledger">
+          <li><span class="ledger__y">2026–</span><span><b>Inspien</b> Global Sales Director for cloud EDI and global logistics software.</span></li>
+          <li><span class="ledger__y">2021–</span><span><b>Innsbruck / BEE</b> Global strategy for an e-commerce enabler, and overseas marketing for government-sponsored Korean SMEs. Now Director, Overseas Business.</span></li>
+          <li><span class="ledger__y">2023–25</span><span><b>ScreenCoach</b> Rebuilt the global sales funnel and opened new channels.</span></li>
+          <li><span class="ledger__y">2022–23</span><span><b>Gene Story</b> Pitched investors and distributors at trade shows worldwide, then opened the Singapore branch and ran it as CEO.</span></li>
+          <li><span class="ledger__y">Advisory</span><span><b>An Australian SME</b> Southeast Asia entry strategy.</span></li>
+        </ol>
+      </div>
+      <figure class="record__img">
+        <img src="life/assets/home/pivot-m.webp" srcset="life/assets/home/pivot-m.webp 1400w, life/assets/home/pivot.webp 2400w" sizes="(max-width: 860px) 100vw, 45vw" width="2400" height="1350" loading="lazy" alt="Jack Lyons in a navy suit at an international trade show">
+      </figure>
     </div>
   </section>
 
-  <!-- ===== 08  INTERMISSION (authored silence) ===== -->
-  <section class="scene scene--quiet" id="s08" data-side="center">
-    <div class="copy copy--quiet">
-      <p class="meta">Intermission · April 2020</p>
-      <p class="quiet__line">By early 2020, FAME had momentum and sponsors lined up.</p>
-      <p class="quiet__line">Then COVID-19 shut down live entertainment.</p>
-      <p class="quiet__line">FAME closed in April 2020. Its most profitable event was its last.</p>
-      <p class="quiet__line quiet__line--last">It was one of the lowest points of his life.</p>
-    </div>
-  </section>
+  <!-- ============================ COMPANIES =========================== -->
+  <section class="section section--tint" id="companies">
+    <div class="wrap">
+      <div class="head head--row">
+        <div>
+          <p class="kicker">Companies</p>
+          <h2>The companies behind the work.</h2>
+        </div>
+        <p class="head__sub">Some I founded. Others I represent in Korea, Southeast Asia and beyond. Each has its own brief on who I am to them.</p>
+      </div>
 
-  <!-- ===== 09  THE DEALMAKER ===== -->
-  <section class="scene" id="s09" data-side="left">
-    <div class="copy">
-      <p class="meta">The Dealmaker · Korea, Singapore &amp; beyond · 2020–2025</p>
-      <h2>From nightlife to global trade.</h2>
-      <p>When live entertainment stopped, Jack rebuilt around the skills underneath it: communications, marketing and connecting people across cultures. He studied global trade and went to work as a marketing consultant, communications director and corporate matchmaker, linking Korean companies with businesses in the United States, Europe and Southeast Asia. He also launched The 2X Project, a sub-brand of JE Lyons Enterprises that advises US brands on expanding into Asia, where he serves as chairman.</p>
-      <ol class="ledger">
-        <li><span class="ledger__y">2021–25</span><span class="ledger__w"><b>Brand EE (BEE)</b> Global business strategy for Innsbruck’s e-commerce enabler.</span></li>
-        <li><span class="ledger__y">2022–23</span><span class="ledger__w"><b>Gene Story</b> Global business executive advisor. Pitched investors and distributors at trade shows worldwide, then opened the Singapore branch and ran it as CEO.</span></li>
-        <li><span class="ledger__y">2022–23</span><span class="ledger__w"><b>Innsbruck</b> Overseas marketing for government-sponsored Korean SMEs.</span></li>
-        <li><span class="ledger__y">2023–25</span><span class="ledger__w"><b>ScreenCoach</b> Global sales and business development. Rebuilt the sales funnel and opened new channels.</span></li>
-      </ol>
-      <p>Along the way he advised an Australian SME on Southeast Asia entry and became the person Korean companies call when the next market is the hard part.</p>
-    </div>
-  </section>
-
-  <!-- ===== 10  THE FOUNDER ===== -->
-  <section class="scene scene--now" id="s10" data-side="right">
-    <div class="copy copy--wide">
-      <p class="meta">The Founder · now</p>
-      <h2>What he runs today.</h2>
-      <ul class="slate">
-        <li><b>Signal Seven Partners</b><span>Co-founder. A go-to-market consultancy for Korean companies going overseas and overseas companies entering Korea.</span></li>
-        <li><b>Inspien</b><span>Global Sales Director for cloud EDI and global logistics software, since 2026.</span></li>
-        <li><b>Innsbruck / BEE</b><span>Director, Overseas Business, since 2025.</span></li>
-        <li><b>Haemun</b><span>Founder. “The sea gateway”, a Singapore company bringing Korean products onto Southeast Asian shelves. Incorporated in 2026.</span></li>
-        <li><b>World Culture Group</b><span>Places Korean singers and actors with promoters worldwide, and develops sponsorship for the Korea Surfing Association.</span></li>
-        <li><b>FAME, relaunched</b><span>Food, Artistry, Media and Events: a Seoul studio for art-led brand experiences in beauty, luxury and hospitality.</span></li>
-        <li><b>Huguenot Solutions International</b><span>Creative director for clinics and healthcare brands.</span></li>
-        <li><b>CrowdCom Technologies</b><span>Korea-side partner for intelligent pricing and retail pop-up pilots.</span></li>
-        <li><b>Brain Energy Lab</b><span>Co-founding a brain-power products company and community.</span></li>
-        <li><b>EDGEx</b><span>His own operating system for running many ventures at once, now becoming a product.</span></li>
+      <p class="tier">Founder &amp; co-founder</p>
+      <ul class="cos">
+        <li class="co co--lead" id="co-signal7">
+          <span class="co__mark" aria-hidden="true">S7</span>
+          <p class="co__role">Co-founder</p>
+          <h3>Signal Seven Partners</h3>
+          <p>Two-way market entry between Korea and Southeast Asia: international brands into Korea, Korean companies out to ASEAN. Hubs in Seoul, Singapore and Kuala Lumpur.</p>
+          <a class="co__link" href="https://signal7partners.com" rel="noopener">signal7partners.com ↗</a>
+        </li>
+        <li class="co" id="co-haemun">
+          <span class="co__mark" aria-hidden="true">H</span>
+          <p class="co__role">Founder</p>
+          <h3>Haemun</h3>
+          <p>“The sea gateway”: a Singapore company bringing Korean products onto Southeast Asian shelves.</p>
+        </li>
+        <li class="co" id="co-2x">
+          <span class="co__mark" aria-hidden="true">2X</span>
+          <p class="co__role">Chairman</p>
+          <h3>The 2X Project</h3>
+          <p>Advises US brands on expanding into Asia. Part of JE Lyons Enterprises.</p>
+          <a class="co__link" href="http://the2xproject.com" rel="noopener">the2xproject.com ↗</a>
+        </li>
+        <li class="co" id="co-fame">
+          <span class="co__mark" aria-hidden="true">F</span>
+          <p class="co__role">Founder</p>
+          <h3>FAME</h3>
+          <p>Food, Artistry, Media and Events: a Seoul studio for art-led brand experiences in beauty, luxury and hospitality.</p>
+        </li>
+        <li class="co" id="co-brain">
+          <span class="co__mark" aria-hidden="true">BE</span>
+          <p class="co__role">Co-founder</p>
+          <h3>Brain Energy Lab</h3>
+          <p>A brain-power products company and community.</p>
+        </li>
+        <li class="co" id="co-edgex">
+          <span class="co__mark" aria-hidden="true">EX</span>
+          <p class="co__role">Founder</p>
+          <h3>EDGEx</h3>
+          <p>The operating system I built to run many ventures at once, now becoming a product.</p>
+        </li>
       </ul>
-      <p class="aside">He still acts (the K-drama <i>Outback</i>, shooting in 2026), still hosts, and still builds.</p>
+
+      <p class="tier">Leadership &amp; partnerships</p>
+      <ul class="cos">
+        <li class="co" id="co-inspien">
+          <span class="co__mark" aria-hidden="true">IN</span>
+          <p class="co__role">Global Sales Director</p>
+          <h3>Inspien</h3>
+          <p>Cloud EDI and global logistics software. I lead global sales.</p>
+        </li>
+        <li class="co" id="co-bee">
+          <span class="co__mark" aria-hidden="true">BEE</span>
+          <p class="co__role">Director, Overseas Business</p>
+          <h3>Innsbruck / BEE</h3>
+          <p>Brand e-commerce enabler for companies selling in Korea. I lead overseas business.</p>
+        </li>
+        <li class="co" id="co-crowdcom">
+          <span class="co__mark" aria-hidden="true">CC</span>
+          <p class="co__role">Korea partner</p>
+          <h3>CrowdCom Technologies</h3>
+          <p>Intelligent pricing for retailers. I run the Korea side: partners and retail pop-up pilots.</p>
+        </li>
+        <li class="co" id="co-wcg">
+          <span class="co__mark" aria-hidden="true">WC</span>
+          <p class="co__role">Partner</p>
+          <h3>World Culture Group</h3>
+          <p>Places Korean singers and actors with promoters worldwide, and develops sponsorship for the Korea Surfing Association.</p>
+        </li>
+        <li class="co" id="co-huguenot">
+          <span class="co__mark" aria-hidden="true">HS</span>
+          <p class="co__role">Creative director</p>
+          <h3>Huguenot Solutions International</h3>
+          <p>Creative direction for clinics and healthcare brands.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ===== 11  YOUR LOCAL ALLY ===== -->
-  <section class="scene scene--close" id="s11" data-side="left">
-    <div class="copy">
-      <p class="meta">Your local ally · Seoul, at sunrise</p>
-      <h2 class="close__head">Global brands need local allies.</h2>
-      <p class="lede">Jack is available for market-entry advisory, strategic partnerships, cultural production, speaking, hosting and select acting roles.</p>
-      <p><a class="cta" href="mailto:hello@jelyons.com?subject=Working%20together">Work with Jack</a></p>
-      <ul class="links">
-        <li><a href="mailto:hello@jelyons.com">hello@jelyons.com</a></li>
-        <li><a href="http://instagram.com/realjackzilla" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.youtube.com/channel/UCXzmbhXBWloL4doJSFZPpIA" rel="noopener">YouTube</a></li>
-        <li><a href="http://the2xproject.com" rel="noopener">The 2X Project</a></li>
+  <!-- ============================== WHY =============================== -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Why companies call me</p>
+        <h2>I’m not visiting. I live here.</h2>
+      </div>
+      <ul class="why">
+        <li><h3>Sixteen years in Seoul</h3><p>I started inside Korean public schools, not an expat office. I know how decisions get made here, and who makes them.</p></li>
+        <li><h3>Calm when it’s live</h3><p>Five years at CNN directing anchors and crews during live broadcasts. Negotiations feel familiar.</p></li>
+        <li><h3>I’ve run my own companies</h3><p>Concerts, a creators’ network, a consultancy, a Singapore company. I know what a first customer costs, and what a pandemic does to a plan.</p></li>
+        <li><h3>I can work any room</h3><p>From Hongdae clubs to Korean film sets to boardrooms. Trust in Asia is built face to face, and that’s where I do my best work.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== STORY ============================= -->
+  <section class="story" id="story">
+    <img class="story__bg" src="life/assets/home/arrival-m.webp" srcset="life/assets/home/arrival-m.webp 1400w, life/assets/home/arrival.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" alt="Jack Lyons at an airplane window, looking down at Seoul at night">
+    <div class="story__shade" aria-hidden="true"></div>
+    <div class="wrap story__inner">
+      <p class="kicker">My story</p>
+      <h2>CNN, a classroom, the decks, the mic, the screen, and then global trade.</h2>
+      <p>It’s an unusual route to market entry, and it’s the reason I’m good at it. Twelve scenes, told as you scroll.</p>
+      <a class="btn btn--amber btn--lg" href="story.html"><span class="play play--dark" aria-hidden="true"></span>See my story</a>
+    </div>
+  </section>
+
+  <!-- ============================= BEYOND ============================= -->
+  <section class="beyond" aria-label="Beyond business">
+    <div class="wrap beyond__inner">
+      <p>Outside business I act in Korean film and television, including <i>Vincenzo</i>, <i>Twenty-Five Twenty-One</i> and <i>Okja</i>, and I still make music as Zilla.</p>
+      <ul>
+        <li><a href="entertainment.html">Entertainment profile</a></li>
+        <li><a href="resume.html">Résumé</a></li>
         <li><a href="journal/">Journal</a></li>
       </ul>
-      <p class="through">Gather talented people, make some noise, and build the bridge they can cross.</p>
     </div>
-    <footer class="foot">
-      <p>© 2026 Jack E. Lyons · Seoul, South Korea</p>
-      <p>The scenes on this page are AI-generated illustrations made with Nano Banana 3 from a portrait of Jack. The history is real. <a href="classic.html">Previous site</a></p>
-    </footer>
+  </section>
+
+  <!-- ============================= CONTACT ============================ -->
+  <section class="contact" id="contact">
+    <img class="contact__bg" src="life/assets/home/sunrise-m.webp" srcset="life/assets/home/sunrise-m.webp 1400w, life/assets/home/sunrise.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" alt="Jack Lyons on a Seoul rooftop at sunrise, gesturing as he talks">
+    <div class="contact__shade" aria-hidden="true"></div>
+    <div class="wrap contact__inner">
+      <p class="kicker">Work with me</p>
+      <h2>Where do you want to go next?</h2>
+      <p>Tell me what you sell and where you want to sell it. In a 30-minute call I’ll tell you honestly whether I can help, and what the first 90 days would look like.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--amber btn--lg" href="mailto:hello@jelyons.com?subject=Discovery%20call">hello@jelyons.com</a>
+        <a class="btn btn--ghost" href="https://signal7partners.com" rel="noopener">Signal Seven Partners ↗</a>
+      </div>
+      <ul class="contact__links">
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="story.html">My story</a></li>
+        <li><a href="entertainment.html">Entertainment profile</a></li>
+        <li><a href="http://instagram.com/realjackzilla" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/channel/UCXzmbhXBWloL4doJSFZPpIA" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
   </section>
 
 </main>
 
-<script src="life/app.js" defer></script>
+<nav class="dock" aria-label="Quick actions">
+  <a class="dock__story" href="story.html"><span class="play" aria-hidden="true"></span>My story</a>
+  <a class="dock__cta" href="#contact">Book a call</a>
+</nav>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p>© 2026 Jack E. Lyons · Seoul, South Korea</p>
+    <p>Scene images are AI-generated illustrations made from portraits of Jack. <a href="classic.html">Previous site</a></p>
+  </div>
+</footer>
+
+<script src="life/home.js" defer></script>
 </body>
 </html>
